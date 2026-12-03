@@ -11,6 +11,8 @@ Live at **https://axonarcade.com**. The repo is named `AxonArcade.github.io`, so
 | `index.html` | Studio home page with the games list |
 | `swipe-mania/index.html` | Swipe Mania: how to play, the 9 levels, screenshots, features |
 | `swipe-mania/privacy.html` | Swipe Mania privacy policy (use this URL in the Play Console) |
+| `wordzi/index.html` | Wordzi: how to play, the two modes, screenshots, features |
+| `wordzi/privacy.html` | Wordzi privacy policy (use this URL in the Play Console) |
 | `404.html` | Shown by GitHub Pages for any missing path |
 | `assets/css/site.css` | All styles, shared by every page |
 | `assets/fonts/` | Fredoka, self-hosted (SIL Open Font License, see `OFL-Fredoka.txt`) |
@@ -31,7 +33,7 @@ python3 -m http.server 8000
 
 `.nojekyll` tells Pages to serve the files as they are, without running Jekyll.
 
-`app-ads.txt` authorises Google AdMob to sell ads in our apps. AdMob reads it from https://axonarcade.com/app-ads.txt, the root of the website set in each app's Play Store listing, so it must stay at the site root. `CNAME` holds the custom domain; keep it, or GitHub drops the domain on the next deploy.
+`app-ads.txt` authorises Google AdMob to sell ads in our apps, one line per AdMob account (Swipe Mania and Wordzi use different ones). AdMob reads it from https://axonarcade.com/app-ads.txt, the root of the website set in each app's Play Store listing, so it must stay at the site root. `CNAME` holds the custom domain; keep it, or GitHub drops the domain on the next deploy.
 
 ### Custom domain (axonarcade.com)
 

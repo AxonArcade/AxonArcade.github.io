@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordzi — A new word every day</title>
+  <meta name="description" content="Wordzi is a daily word puzzle for Android: guess the hidden five-letter word in six tries. Play in English, Turkish or Finnish.">
+  <meta name="theme-color" content="#0f1030">
+  <link rel="icon" href="../assets/img/wordzi/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/wordzi/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axon Arcade">
+  <meta property="og:title" content="Wordzi">
+  <meta property="og:description" content="A new word every day. Guess the hidden five-letter word in six tries.">
+  <meta property="og:image" content="https://axonarcade.com/assets/img/wordzi/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="theme-wordzi">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Axon Arcade home">
+        <img src="../assets/img/axon-mark.svg" alt="" width="40" height="40">
+        <span>Axon Arcade <span class="crumb">/ Wordzi</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How to play</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="game-hero wrap">
+      <div>
+        <h1 class="tiles" aria-label="Wordzi">
+          <span class="tile correct" aria-hidden="true">W</span><span class="tile present" aria-hidden="true">O</span><span class="tile" aria-hidden="true">R</span><span class="tile correct" aria-hidden="true">D</span><span class="tile present" aria-hidden="true">Z</span><span class="tile correct" aria-hidden="true">I</span>
+        </h1>
+        <p class="tagline">A new word<br><span class="grad-text">every day.</span></p>
+        <p class="lead">Guess the hidden five-letter word in six tries. Every guess shows which letters are in the word and which are in the right spot. Play the Daily Word, then keep going with as many Random Words as you like.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-store" href="https://play.google.com/store/apps/details?id=com.brainac.games.wordgame">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+          <a class="btn btn-ghost" href="#how">How to play</a>
+        </div>
+        <ul class="facts">
+          <li>5 letters, 6 tries</li>
+          <li>English, Turkish, Finnish</li>
+          <li>Contains ads</li>
+        </ul>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone back"><img src="../assets/img/wordzi/menu.webp" alt="" width="540" height="960"></div>
+        <div class="phone front"><img src="../assets/img/wordzi/game.webp" alt="" width="540" height="960"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <span class="eyebrow">How to play</span>
+        <h2 id="how-title">Six tries. One word.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Guess a word</h3>
+          <p>Type any valid five-letter word and press Submit.</p>
+          <div class="tiles small" aria-hidden="true">
+            <span class="tile typed">A</span><span class="tile typed">R</span><span class="tile typed">I</span><span class="tile typed">S</span><span class="tile typed">E</span>
+          </div>
+        </li>
+        <li>
+          <h3>Read the colours</h3>
+          <div class="legend">
+            <div>
+              <p>Green: the letter is in the right spot.</p>
+              <div class="tiles small" aria-hidden="true"><span class="tile">W</span><span class="tile">E</span><span class="tile correct">A</span><span class="tile">R</span><span class="tile">Y</span></div>
+            </div>
+            <div>
+              <p>Yellow: it's in the word, but somewhere else.</p>
+              <div class="tiles small" aria-hidden="true"><span class="tile">T</span><span class="tile">I</span><span class="tile">E</span><span class="tile">R</span><span class="tile present">S</span></div>
+            </div>
+            <div>
+              <p>Grey: it's not in the word at all.</p>
+              <div class="tiles small" aria-hidden="true"><span class="tile">C</span><span class="tile">O</span><span class="tile">D</span><span class="tile">E</span><span class="tile">R</span></div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3>Find it in six</h3>
+          <p>Use the clues to narrow it down and solve the word before your six tries run out.</p>
+          <div class="tiles small" aria-hidden="true">
+            <span class="tile correct">B</span><span class="tile correct">R</span><span class="tile correct">A</span><span class="tile correct">V</span><span class="tile correct">E</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section wrap" aria-labelledby="modes-title">
+      <div class="section-head">
+        <span class="eyebrow">Two ways to play</span>
+        <h2 id="modes-title">Daily puzzle, endless practice</h2>
+      </div>
+      <div class="modes">
+        <div class="mode daily">
+          <span class="pill">Daily Word</span>
+          <p>One new word every day, the same for every player. Your daily games build your statistics and streak, and a countdown shows when the next word arrives.</p>
+        </div>
+        <div class="mode random">
+          <span class="pill">Random Word</span>
+          <p>Finished today's word and want more? Play a random word whenever you like, as many times as you like.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Screenshots</span>
+          <h2 id="shots-title">See it in action</h2>
+        </div>
+        <ul class="shots">
+          <li><figure><div class="phone"><img src="../assets/img/wordzi/menu.webp" alt="Wordzi main menu with the Daily Word and Random Word buttons and a countdown to the next word" width="540" height="960" loading="lazy"></div><figcaption>Main menu</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/wordzi/game.webp" alt="A game in progress: ARISE and CRATE guessed, with green and yellow tiles, and the keyboard below" width="540" height="960" loading="lazy"></div><figcaption>Every guess gives clues</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/wordzi/win.webp" alt="Congratulations screen: BRAVE guessed in 3 tries, with Share and Main Menu buttons" width="540" height="960" loading="lazy"></div><figcaption>Solved in three</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/wordzi/how-to-play.webp" alt="How to Play panel explaining the green, yellow and grey tiles" width="540" height="960" loading="lazy"></div><figcaption>How to play</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/wordzi/colour-blind.webp" alt="The same game in colour-blind mode, with orange and blue tiles" width="540" height="960" loading="lazy"></div><figcaption>Colour-blind mode</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/wordzi/settings.webp" alt="Settings panel with colour-blind mode, sounds, vibration and a privacy note" width="540" height="960" loading="lazy"></div><figcaption>Settings</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="features-title">
+      <div class="section-head">
+        <span class="eyebrow">Made for everyone</span>
+        <h2 id="features-title">Simple to start, hard to put down</h2>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>Three languages</h3>
+          <p>Play in English, Turkish or Finnish, each with its own word list and keyboard.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Colour-blind mode</h3>
+          <p>Switch to orange and blue instead of green and yellow, on the tiles, the keyboard and the help.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Statistics and streaks</h3>
+          <p>See how many daily games you've played, your win rate, your current and best streak, and how many tries your wins took.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+          <h3>Share your result</h3>
+          <p>Send friends your grid of coloured squares and how many tries it took.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div>
+          <h3>Pick up where you left off</h3>
+          <p>Close the app halfway through the Daily Word and your guesses are still there when you come back.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>No sign-up needed</h3>
+          <p>Open it and play, online or offline. Your games and statistics stay on your phone. The <a href="privacy.html">privacy policy</a> explains how ads use data and the choices you have.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="cta">
+        <img src="../assets/img/wordzi/icon-256.webp" alt="" width="96" height="96">
+        <h2>Ready for today's word?</h2>
+        <p class="lead">Six tries. Go.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-store" href="https://play.google.com/store/apps/details?id=com.brainac.games.wordgame">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Axon Arcade</span>
+      <nav aria-label="Footer">
+        <a href="../">Axon Arcade home</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
