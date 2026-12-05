@@ -1225,3 +1225,55 @@ body {
     order: -1;
   }
 }
+
+/* ---------- Cat Nap ---------- */
+
+/* Cat Nap's night palette (scripts/ui/palette.gd in the game): warm cocoa,
+   cream text, an orange accent and the five yarn colours. */
+.theme-catnap {
+  --text: #f6e7d5;
+  --muted: #cdb7a1;
+  --surface: rgba(255, 236, 214, 0.05);
+  --surface-strong: rgba(255, 236, 214, 0.09);
+  --line: rgba(255, 228, 196, 0.14);
+  --accent: #f4c38f;
+  --yellow: #f39538;
+  --grad: linear-gradient(90deg, #f08a24 0%, #f39538 100%);
+  --rainbow: linear-gradient(90deg, #a9cbee 0 20%, #f6b3c7 20% 40%, #a8dcb4 40% 60%, #cdbbf2 60% 80%, #f6d47c 80% 100%);
+  background:
+    radial-gradient(1200px 700px at 15% -10%, rgba(205, 187, 242, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 100% 30%, rgba(240, 138, 36, 0.14), transparent 60%),
+    #1f1814;
+  background-attachment: fixed;
+}
+
+.theme-catnap .prose p,
+.theme-catnap .prose li {
+  color: #eadccb;
+}
+
+.theme-catnap .prose .summary {
+  border-left-color: #f08a24;
+}
+
+.theme-catnap .prose a {
+  color: #f4c38f;
+}
+
+.game-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.game-badge img {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+.game-badge .rainbow-rule {
+  margin: 0.5rem 0 0;
+}
