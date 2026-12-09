@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat Nap — A cozy cat logic puzzle</title>
+  <meta name="description" content="Cat Nap is a cozy logic puzzle for Android: find where the sleepy cats are napping. 1000 levels, a new puzzle every day, hints that explain every step.">
+  <meta name="theme-color" content="#1f1814">
+  <link rel="icon" href="../assets/img/cat-nap/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/cat-nap/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axon Arcade">
+  <meta property="og:title" content="Cat Nap">
+  <meta property="og:description" content="A cozy cat logic puzzle. Find where the sleepy cats are napping.">
+  <meta property="og:image" content="https://axonarcade.com/assets/img/cat-nap/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="theme-catnap">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Axon Arcade home">
+        <img src="../assets/img/axon-mark.svg" alt="" width="40" height="40">
+        <span>Axon Arcade <span class="crumb">/ Cat Nap</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How to play</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="game-hero wrap">
+      <div>
+        <h1><img class="logo" src="../assets/img/cat-nap/title.webp" alt="Cat Nap" width="446" height="276"></h1>
+        <p class="tagline">Find the sleepy cats.<br><span class="grad-text">Give every cat a nap.</span></p>
+        <p class="lead">A cozy logic puzzle. Every board hides a few napping cats, and three simple rules tell you where. Every puzzle has exactly one answer, and you can always find it by logic, without guessing.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-store" href="https://play.google.com/store/apps/details?id=com.axonarcade.catnap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+          <a class="btn btn-ghost" href="#how">How to play</a>
+        </div>
+        <ul class="facts">
+          <li>1000 levels</li>
+          <li>A new puzzle every day</li>
+          <li>Light and dark themes</li>
+        </ul>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone back"><img src="../assets/img/cat-nap/home.webp" alt="" width="540" height="960"></div>
+        <div class="phone front"><img src="../assets/img/cat-nap/puzzle.webp" alt="" width="540" height="960"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <span class="eyebrow">How to play</span>
+        <h2 id="how-title">Three rules. One answer.</h2>
+        <p>Tap a cell to mark it with an X, double-tap or press and hold to put a cat down, and drag to X a whole line at once.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>One per row and column</h3>
+          <p>Every row and every column has exactly one cat, so a cat rules out the rest of its row and column.</p>
+          <div class="board3" aria-hidden="true"><span class="cat"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.6 10.2L4.4 3.8l4.8 3.3a10 10 0 0 1 5.6 0l4.8-3.3-.2 6.4A7.4 7.4 0 0 1 21 14.4c0 3.8-4 6.1-9 6.1s-9-2.3-9-6.1a7.4 7.4 0 0 1 1.6-4.2z"/><g fill="#6a4a2c"><circle cx="8.8" cy="13.6" r="1.3"/><circle cx="15.2" cy="13.6" r="1.3"/><path d="M10.9 16.3h2.2L12 17.5z"/></g></svg></span><span class="x"></span><span class="x"></span><span class="x"></span><span></span><span></span><span class="x"></span><span></span><span></span></div>
+        </li>
+        <li>
+          <h3>Cats never touch</h3>
+          <p>Napping cats like their space: no two touch, not even diagonally.</p>
+          <div class="board3" aria-hidden="true"><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span><span class="cat"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.6 10.2L4.4 3.8l4.8 3.3a10 10 0 0 1 5.6 0l4.8-3.3-.2 6.4A7.4 7.4 0 0 1 21 14.4c0 3.8-4 6.1-9 6.1s-9-2.3-9-6.1a7.4 7.4 0 0 1 1.6-4.2z"/><g fill="#6a4a2c"><circle cx="8.8" cy="13.6" r="1.3"/><circle cx="15.2" cy="13.6" r="1.3"/><path d="M10.9 16.3h2.2L12 17.5z"/></g></svg></span><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span></div>
+        </li>
+        <li>
+          <h3>Yarn counts the cats</h3>
+          <p>A ball of yarn shows how many cats nap in the 8 cells around it.</p>
+          <div class="board3" aria-hidden="true"><span class="cat"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.6 10.2L4.4 3.8l4.8 3.3a10 10 0 0 1 5.6 0l4.8-3.3-.2 6.4A7.4 7.4 0 0 1 21 14.4c0 3.8-4 6.1-9 6.1s-9-2.3-9-6.1a7.4 7.4 0 0 1 1.6-4.2z"/><g fill="#6a4a2c"><circle cx="8.8" cy="13.6" r="1.3"/><circle cx="15.2" cy="13.6" r="1.3"/><path d="M10.9 16.3h2.2L12 17.5z"/></g></svg></span><span></span><span></span><span></span><span class="yarn" data-n="2"></span><span></span><span></span><span></span><span class="cat"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.6 10.2L4.4 3.8l4.8 3.3a10 10 0 0 1 5.6 0l4.8-3.3-.2 6.4A7.4 7.4 0 0 1 21 14.4c0 3.8-4 6.1-9 6.1s-9-2.3-9-6.1a7.4 7.4 0 0 1 1.6-4.2z"/><g fill="#6a4a2c"><circle cx="8.8" cy="13.6" r="1.3"/><circle cx="15.2" cy="13.6" r="1.3"/><path d="M10.9 16.3h2.2L12 17.5z"/></g></svg></span></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="screenshots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Screenshots</span>
+          <h2 id="shots-title">Curl up and play</h2>
+        </div>
+        <ul class="shots">
+          <li><figure><div class="phone"><img src="../assets/img/cat-nap/home.webp" alt="The home screen: the cats asleep in a pile in a cozy bedroom, the daily puzzle card and the Play button" width="540" height="960" loading="lazy"></div><figcaption>Home</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/cat-nap/puzzle.webp" alt="A 7×7 puzzle in progress, with cats, X marks and numbered balls of yarn" width="540" height="960" loading="lazy"></div><figcaption>Find the sleepy cats</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/cat-nap/hint.webp" alt="A hint explaining why a cat must go in a glowing cell" width="540" height="960" loading="lazy"></div><figcaption>Hints explain the next step</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/cat-nap/solved.webp" alt="A solved 7×7 board with every cat napping" width="540" height="960" loading="lazy"></div><figcaption>Every cat gets a nap</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/cat-nap/streak.webp" alt="The daily streak page: a 6-day streak on a big ball of yarn and the week's days" width="540" height="960" loading="lazy"></div><figcaption>Daily streak</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/cat-nap/tutorial.webp" alt="The tutorial's first step, with a message showing where to put the first cat" width="540" height="960" loading="lazy"></div><figcaption>Learn in a minute</figcaption></figure></li>
+          <li><figure><div class="phone"><img src="../assets/img/cat-nap/night.webp" alt="A puzzle in the dark theme" width="540" height="960" loading="lazy"></div><figcaption>Light and dark themes</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="features-title">
+      <div class="section-head">
+        <span class="eyebrow">What's inside</span>
+        <h2 id="features-title">Cozy, calm and clever</h2>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+          <h3>1000 levels</h3>
+          <p>Start on small 5×5 boards and work up to big 9×9 ones. Every 5th level is hard and every 10th super hard. Earn up to three stars on each.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>A new puzzle every day</h3>
+          <p>Solve 15 levels to unlock the daily puzzle. Keep your streak going: every 7 days in a row earns a gift of extra hints.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
+          <h3>Help when you're stuck</h3>
+          <p>Hint shows the next move and explains why it works. Search reveals a few cells, and Cat puts a missing cat on the board.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 10.2L4.4 3.8l4.8 3.3a10 10 0 0 1 5.6 0l4.8-3.3-.2 6.4A7.4 7.4 0 0 1 21 14.4c0 3.8-4 6.1-9 6.1s-9-2.3-9-6.1a7.4 7.4 0 0 1 1.6-4.2z"/></svg></div>
+          <h3>Cats with character</h3>
+          <p>Eight coats, each napping its own way: curled up, belly-up, in a sleep mask or a nightcap. A soft music-box lullaby plays along.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+          <h3>Share your result</h3>
+          <p>Send friends a picture of your level, time and stars, and ask them to beat your time.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>No sign-up needed</h3>
+          <p>Open it and play, online or offline, with no clock on screen. Your progress stays on your phone. The <a href="privacy.html">privacy policy</a> has the details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="cta">
+        <img src="../assets/img/cat-nap/icon-256.webp" alt="" width="96" height="96">
+        <h2>Time for a cat nap</h2>
+        <p class="lead">The cats are curling up. Come and find them a quiet spot.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-store" href="https://play.google.com/store/apps/details?id=com.axonarcade.catnap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Axon Arcade</span>
+      <nav aria-label="Footer">
+        <a href="../">Axon Arcade home</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
