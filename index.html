@@ -39,18 +39,43 @@
   </header>
 
   <main id="main">
-    <section class="spotlight wrap" aria-labelledby="cn-title">
-      <article class="spotlight-card">
+    <section class="hero wrap">
+      <div>
+        <span class="eyebrow">Mobile games studio</span>
+        <h1>Games that keep your brain <span class="grad-text">on its toes</span></h1>
+        <div class="rainbow-rule" aria-hidden="true"></div>
+        <p class="lead">Axon Arcade makes short, fast games for your phone. Learn the rules in seconds, play in minutes, then come back to beat your best.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#games">See our games</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="streak s1"></span><span class="streak s2"></span><span class="streak s3"></span><span class="streak s4"></span>
+        <div class="big-card c1 bg-purple">NOT<br>RED</div>
+        <div class="big-card c2">LEFT</div>
+        <div class="big-card c3 outlined bg-blue fg-yellow">PINK</div>
+        <span class="spark k1">✦</span><span class="spark k2">✦</span><span class="spark k3">✦</span>
+      </div>
+    </section>
+
+    <section class="section wrap" id="games" aria-labelledby="games-title">
+      <div class="section-head">
+        <span class="eyebrow">Our games</span>
+        <h2 id="games-title">Play now</h2>
+      </div>
+
+      <article class="game-card catnap" aria-labelledby="cn-title">
         <div>
+          <img class="logo" src="assets/img/cat-nap/title.webp" alt="" width="446" height="276">
           <div class="chips">
-            <span class="chip new">New game</span>
+            <span class="chip new">New</span>
             <span class="chip">Android</span>
             <span class="chip">1000 levels</span>
             <span class="chip">Daily puzzle</span>
           </div>
-          <h1 id="cn-title"><img src="assets/img/cat-nap/title.webp" alt="Cat Nap" width="446" height="276"></h1>
-          <p class="tagline">A cozy cat logic puzzle</p>
-          <p>Find where the sleepy cats are napping: one in every row and every column, never touching, with balls of yarn counting the cats around them. Every puzzle has exactly one answer, found by logic alone. Start on small boards, work up to big ones, and come back every day for a new puzzle.</p>
+          <h3 id="cn-title">Cat Nap</h3>
+          <p class="tagline">A cozy cat logic puzzle.</p>
+          <p>Find where the sleepy cats are napping: one in every row and column, never touching, with balls of yarn counting the cats around them. Every puzzle has one answer, found by logic alone.</p>
           <div class="actions">
             <a class="btn btn-primary btn-store" href="https://play.google.com/store/apps/details?id=com.axonarcade.catnap">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
@@ -59,22 +84,13 @@
             <a class="btn btn-ghost" href="cat-nap/">More about the game</a>
           </div>
         </div>
-        <div class="spotlight-art" aria-hidden="true">
-          <div class="phone"><img src="assets/img/cat-nap/puzzle.webp" alt="" width="540" height="960"></div>
-          <img class="pile" src="assets/img/cat-nap/pile.webp" alt="" width="960" height="548">
+        <div class="phones" aria-hidden="true">
+          <div class="phone"><img src="assets/img/cat-nap/home.webp" alt="" width="540" height="960" loading="lazy"></div>
+          <div class="phone"><img src="assets/img/cat-nap/puzzle.webp" alt="" width="540" height="960" loading="lazy"></div>
         </div>
       </article>
-    </section>
 
-    <section class="section wrap" id="games" aria-labelledby="games-title">
-      <div class="section-head studio-head">
-        <span class="eyebrow">More from Axon Arcade</span>
-        <h2 id="games-title">Games that keep your brain <span class="grad-text">on its toes</span></h2>
-        <div class="rainbow-rule" aria-hidden="true"></div>
-        <p class="lead">Axon Arcade makes games for your phone that you can learn in seconds and come back to every day.</p>
-      </div>
-
-      <article class="game-card" aria-labelledby="sm-title">
+      <article class="game-card flip" aria-labelledby="sm-title">
         <div>
           <img class="logo" src="assets/img/swipe-mania/logo.webp" alt="" width="692" height="720">
           <div class="chips">
@@ -98,7 +114,7 @@
         </div>
       </article>
 
-      <article class="game-card wordzi flip" aria-labelledby="wz-title">
+      <article class="game-card wordzi" aria-labelledby="wz-title">
         <div>
           <div class="tiles medium" aria-hidden="true">
             <span class="tile correct">W</span><span class="tile present">O</span><span class="tile">R</span><span class="tile correct">D</span><span class="tile present">Z</span><span class="tile correct">I</span>

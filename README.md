@@ -8,12 +8,12 @@ Live at **https://axonarcade.com**. The repo is named `AxonArcade.github.io`, so
 
 | Path | Page |
 |---|---|
-| `index.html` | Studio home page: Cat Nap in the spotlight at the top, then the other games |
+| `index.html` | Studio home page with the games list (Cat Nap first) |
 | `swipe-mania/index.html` | Swipe Mania: how to play, the 9 levels, screenshots, features |
 | `swipe-mania/privacy.html` | Swipe Mania privacy policy (use this URL in the Play Console) |
 | `wordzi/index.html` | Wordzi: how to play, the two modes, screenshots, features |
 | `wordzi/privacy.html` | Wordzi privacy policy (use this URL in the Play Console) |
-| `cat-nap/index.html` | Cat Nap: how to play, screenshots, features (the game in the spotlight on the home page) |
+| `cat-nap/index.html` | Cat Nap: how to play, screenshots, features |
 | `cat-nap/privacy.html` | Cat Nap privacy policy (use this URL in the Play Console) |
 | `404.html` | Shown by GitHub Pages for any missing path |
 | `assets/css/site.css` | All styles, shared by every page |

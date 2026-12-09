@@ -1278,15 +1278,13 @@ body {
   margin: 0.5rem 0 0;
 }
 
-/* Cat Nap's buttons and frames, on its page and in the home page spotlight. */
-.theme-catnap .btn-primary,
-.spotlight .btn-primary {
+/* Cat Nap's buttons and frames, on its page. */
+.theme-catnap .btn-primary {
   background: linear-gradient(180deg, #f39538 0%, #f08a24 100%);
   box-shadow: 0 6px 0 #c96a12, 0 18px 30px -12px rgba(240, 138, 36, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.theme-catnap .btn-primary:hover,
-.spotlight .btn-primary:hover {
+.theme-catnap .btn-primary:hover {
   box-shadow: 0 8px 0 #c96a12, 0 22px 34px -12px rgba(240, 138, 36, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
@@ -1314,110 +1312,24 @@ body {
   margin-left: 0;
 }
 
-/* Home page: Cat Nap in the spotlight, on the game's lavender bedroom wall
-   with a chunky sticker edge, like its menu. */
-.spotlight {
-  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
-}
-
-.spotlight-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: center;
-  padding: clamp(1.5rem, 4vw, 3.25rem);
-  border-radius: calc(var(--radius) + 12px);
+/* Home page: Cat Nap's card, in its cocoa and lavender. */
+.game-card.catnap {
   background:
-    radial-gradient(500px 320px at 100% 0%, rgba(255, 255, 255, 0.45), transparent 70%),
-    linear-gradient(180deg, #cbb6ee 0%, #eedff0 55%, #fbeadf 100%);
-  color: #5a3420;
-  border: 3px solid #6a4129;
-  box-shadow: 0 12px 0 #6a4129, 0 40px 80px -30px rgba(0, 0, 0, 0.8);
-  overflow: hidden;
+    radial-gradient(600px 400px at 0% 0%, rgba(205, 187, 242, 0.22), transparent 70%),
+    linear-gradient(160deg, rgba(92, 63, 37, 0.75), rgba(38, 29, 24, 0.85));
 }
 
-.spotlight-card .chip {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: rgba(106, 65, 41, 0.25);
-  color: #7a4426;
+.game-card.catnap .tagline {
+  color: #f39538;
 }
 
-.spotlight-card .chip.new {
-  background: #f08a24;
-  border-color: #c96a12;
-  color: #fff;
+.game-card.catnap .logo {
+  width: min(240px, 60%);
 }
 
-.spotlight-card h1 {
-  margin: 0 0 0.75rem;
-}
-
-.spotlight-card h1 img {
-  width: min(300px, 70%);
-  filter: drop-shadow(0 8px 0 rgba(106, 65, 41, 0.12));
-}
-
-.spotlight-card .tagline {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 1.2vw + 1rem, 2rem);
-  line-height: 1.2;
-  color: #8a4e2a;
-  margin-bottom: 0.75rem;
-}
-
-.spotlight-card p {
-  color: #7a6050;
-  max-width: 34rem;
-}
-
-.spotlight-card .btn-ghost {
-  background: rgba(255, 255, 255, 0.75);
-  border-color: #6a4129;
-  color: #6a4129;
-}
-
-.spotlight-card .btn-ghost:hover {
-  background: #fff;
-}
-
-.spotlight-card a:focus-visible {
-  outline-color: #6a4129;
-}
-
-.spotlight-art {
-  position: relative;
-  min-height: 300px;
-}
-
-.spotlight-art .phone {
-  position: absolute;
-  top: 0;
-  right: 4%;
-  width: min(210px, 44%);
-  rotate: 6deg;
-  padding: 7px;
-  border-radius: 28px;
-  background: #fffaf3;
-  box-shadow: 0 0 0 3px #6a4129, 0 24px 40px -18px rgba(90, 52, 32, 0.6);
-}
-
-.spotlight-art .phone img {
-  border-radius: 22px;
-}
-
-.spotlight-art .pile {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  margin-top: clamp(150px, 26vw, 230px);
-  filter: drop-shadow(0 14px 20px rgba(90, 52, 32, 0.25));
-}
-
-/* The studio's own line, between the spotlight and the other games. */
-.studio-head h2 {
-  max-width: 18ch;
+.game-card.catnap .btn-primary {
+  background: linear-gradient(180deg, #f39538 0%, #f08a24 100%);
+  box-shadow: 0 6px 0 #c96a12, 0 18px 30px -12px rgba(240, 138, 36, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* Cat Nap's How to play: little 3×3 boards, as in the game's help. */
@@ -1474,12 +1386,3 @@ body {
   color: #5a3f96;
 }
 
-@media (min-width: 820px) {
-  .spotlight-card {
-    grid-template-columns: 1.1fr 1fr;
-  }
-
-  .spotlight-art {
-    min-height: 420px;
-  }
-}
