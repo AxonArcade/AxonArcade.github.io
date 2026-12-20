@@ -2,5 +2,6 @@
   "version": 1,
   "ads": {
     "enabled": false
-  }
+  },
+  "new_year": {"enabled": false}
 }
