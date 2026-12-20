@@ -3,5 +3,5 @@
   "ads": {
     "enabled": false
   },
-  "new_year": {"enabled": false}
+  "new_year": {"enabled": true}
 }
