@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Internal files and raw game builds, not meant as landing pages
+Disallow: /tools/
+Disallow: /store/
+Disallow: /meow-sweeper-web/
+Disallow: /swipe-mania-web/
+
+Sitemap: https://axonarcade.com/sitemap.xml
