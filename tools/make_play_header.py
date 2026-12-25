@@ -1,11 +1,18 @@
 """Draws the Google Play developer page header image for Axon Arcade.
 
-Play wants 4096 x 2304, JPEG or 24-bit PNG with no transparency. The logo and
-text sit in the middle so they survive however Play crops the edges; the cards,
-streaks and sparkles around them are decoration and can be cut.
+Play only takes a still image (4096 x 2304, JPEG or 24-bit PNG, no
+transparency), so the motion is drawn in: Cat Nap leads, in its cozy room,
+with its logo and sleepy cats, its phone in front of a fan of three; Swipe
+Mania's phone sits behind on the left with cards flying off it in colour
+trails, Wordzi's on the right with letter tiles tumbling out of it.
 
-    python3 tools/make_play_header.py
+Play crops the edges differently on each screen, so the logo and phones stay
+inside SAFE (the box Cat Nap's own header keeps its key art in); cats, cards,
+tiles and sparkles that spill past it are decoration and can be cut.
 
+    python tools/make_play_header.py
+
+Reads the Cat Nap and Wordzi projects next to this repo (../catnap, ../wordzi).
 Writes store/play-developer-header.png and .jpg. Needs Pillow and numpy.
 """
 
@@ -16,246 +23,328 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = ROOT / "assets/fonts/fredoka-latin.woff2"
+CATNAP = ROOT.parent / "catnap"
+ROOM = CATNAP / "store/developer/header_4096x2304.png"
+CATS = CATNAP / "assets/icons/big_cats"
+FREDOKA = CATNAP / "assets/fonts/Fredoka.ttf"
+NUNITO = CATNAP / "assets/fonts/Nunito.ttf"
+SCREENS = {
+    "catnap": CATNAP / "store/raw/screen_4.png",
+    "swipe": ROOT / "assets/img/swipe-mania/menu.webp",
+    "wordzi": ROOT / "assets/img/wordzi/game.webp",
+}
 OUT = ROOT / "store"
 
 W, H = 4096, 2304
-SS = 2  # supersampling for shapes drawn on their own layers
+SAFE = (800, 610, 3296, 1694)
+SS = 2
 
-# Swipe Mania's palette (scripts/core/palette.gd) and the site's accents.
-RED, BLUE, GREEN, YELLOW = "#f0434a", "#3d8bff", "#34c759", "#ffd60a"
-ORANGE, PURPLE, PINK, CYAN = "#ff8a1f", "#a35cff", "#ff6ec7", "#3dd5ff"
-CARD = "#232838"
-MARK_FROM, MARK_TO = (107, 60, 255), (255, 79, 154)
+# The room: a vertical gradient (sampled from an empty column) with its
+# furniture at the edges. The middle is wiped to the gradient and rebuilt.
+BG_COLUMN = 3370
+CLEAR = (260, 450, 3450, 1900)
+LOGO_SRC = (680, 700, 2062, 1445)       # Cat Nap logo and tagline in the room art
+
+BROWN = (122, 68, 38)
+LILAC = (150, 120, 220)
+SM = {"red": "#f0434a", "blue": "#3d8bff", "green": "#34c759", "yellow": "#ffd60a",
+      "orange": "#ff8a1f", "purple": "#a35cff", "pink": "#ff6ec7", "cyan": "#3dd5ff"}
+WZ = {"green": "#2fb36a", "yellow": "#f2a93b", "grey": "#5b6178", "tile": "#2a2f4a"}
 
 
-def rgb(hex_colour):
-    h = hex_colour.lstrip("#")
+def rgb(h):
+    h = h.lstrip("#")
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def font(size, weight):
-    f = ImageFont.truetype(str(FONT), size)
+def fredoka(size, weight=700):
+    f = ImageFont.truetype(str(FREDOKA), size)
+    f.set_variation_by_axes([weight, 100])
+    return f
+
+
+def nunito(size, weight=800):
+    f = ImageFont.truetype(str(NUNITO), size)
     f.set_variation_by_axes([weight])
     return f
 
 
-def background():
-    """Indigo to teal, like the game, with soft glows and a dark vignette."""
-    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    t = np.clip(0.7 * y / H + 0.3 * x / W, 0, 1)[..., None]
-    top = np.array([46, 14, 128], np.float32)
-    bottom = np.array([18, 70, 98], np.float32)
-    img = top + (bottom - top) * t
-
-    def glow(cx, cy, r, colour, strength):
-        d = np.sqrt((x - cx) ** 2 + (y - cy) ** 2) / r
-        a = np.clip(1 - d, 0, 1)[..., None] ** 2 * strength
-        return a * (np.array(colour, np.float32) - img)
-
-    img += glow(W * 0.5, H * 0.47, 1500, (139, 123, 255), 0.45)
-    img += glow(W * 0.9, H * 0.05, 1300, (255, 79, 154), 0.35)
-    img += glow(W * 0.08, H * 1.0, 1300, (24, 120, 150), 0.40)
-
-    # Vignette: darken towards the corners.
-    d = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2)
-    img *= (1 - 0.32 * np.clip(d - 0.55, 0, 1) ** 1.5)[..., None]
-    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("RGBA")
+def paste_centered(canvas, layer, centre):
+    canvas.alpha_composite(layer, (int(centre[0] - layer.width / 2), int(centre[1] - layer.height / 2)))
 
 
-def streaks(canvas, start, end, bend, direction):
-    """Four colour trails, fading out behind a flung card (from the app icon).
-    [direction] is +1 for trails fading towards the left, -1 towards the right."""
+def drop_shadow(canvas, layer, centre, offset, blur, opacity, colour=(80, 50, 140)):
+    sh = Image.new("RGBA", layer.size, colour + (0,))
+    sh.putalpha(layer.getchannel("A").point(lambda a: a * opacity))
+    pad = int(blur * 3)
+    big = Image.new("RGBA", (layer.width + pad * 2, layer.height + pad * 2), colour + (0,))
+    big.alpha_composite(sh, (pad, pad))
+    big = big.filter(ImageFilter.GaussianBlur(blur))
+    paste_centered(canvas, big, (centre[0] + offset[0], centre[1] + offset[1]))
+
+
+# ---------- Room ----------
+
+def room():
+    a = np.asarray(Image.open(ROOM).convert("RGB")).astype(np.float32)
+    assert a.shape[:2] == (H, W), a.shape
+    bg = a[:, BG_COLUMN].copy()
+    x0, y0, x1, y1 = CLEAR
+    out = a.copy()
+    out[y0:y1, x0:x1] = bg[y0:y1, None, :]
+    return out, bg
+
+
+def place_logo(a, bg, scale, centre):
+    """Scale the logo and tagline from the room art and put them back on the
+    gradient: what differs from the old row's gradient is carried over onto
+    the new row's, so there is no box around them."""
+    x0, y0, x1, y1 = LOGO_SRC
+    crop = a_src[y0:y1, x0:x1] - bg[y0:y1, None, :]
+    w, h = int((x1 - x0) * scale), int((y1 - y0) * scale)
+    chans = [np.asarray(Image.fromarray(crop[..., c]).resize((w, h), Image.LANCZOS)) for c in range(3)]
+    delta = np.stack(chans, -1)
+    left, top = int(centre[0] - w / 2), int(centre[1] - h / 2)
+    a[top:top + h, left:left + w] = bg[top:top + h, None, :] + delta
+    return (left, top, left + w, top + h)
+
+
+# ---------- Phones ----------
+
+def phone(screen_path, screen_w, angle):
+    """A dark phone with rounded corners showing a screenshot, rotated."""
+    shot = Image.open(screen_path).convert("RGB")
+    sw = screen_w * SS
+    sh = int(sw * 16 / 9)
+    shot = shot.resize((sw, sh), Image.LANCZOS)
+    bez = int(sw * 0.045)
+    pw, ph = sw + bez * 2, sh + bez * 2
+    layer = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.rounded_rectangle((0, 0, pw - 1, ph - 1), int(pw * 0.12), fill=(34, 26, 52, 255))
+    d.rounded_rectangle((bez // 3, bez // 3, pw - 1 - bez // 3, ph - 1 - bez // 3), int(pw * 0.11),
+                        outline=(70, 58, 100, 255), width=max(2, bez // 5))
+    mask = Image.new("L", (sw, sh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw - 1, sh - 1), int(sw * 0.09), fill=255)
+    layer.paste(shot, (bez, bez), mask)
+    # A soft diagonal sheen across the glass.
+    sheen = Image.new("L", (pw, ph), 0)
+    ImageDraw.Draw(sheen).polygon([(pw * 0.55, 0), (pw * 0.85, 0), (pw * 0.25, ph), (-pw * 0.05, ph)], fill=26)
+    sheen = Image.composite(sheen, Image.new("L", (pw, ph), 0), layer.getchannel("A"))
+    white = Image.new("RGBA", (pw, ph), (255, 255, 255, 0))
+    white.putalpha(sheen)
+    layer.alpha_composite(white)
+    layer = layer.resize((pw // SS, ph // SS), Image.LANCZOS)
+    return layer.rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+# ---------- Characters ----------
+
+def cat(name, width, angle=0, flip=False):
+    im = Image.open(CATS / f"{name}.png").convert("RGBA")
+    if flip:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    im = im.resize((width, int(im.height * width / im.width)), Image.LANCZOS)
+    return im.rotate(angle, resample=Image.BICUBIC, expand=True) if angle else im
+
+
+def put_cat(canvas, name, width, centre, angle=0, flip=False):
+    c = cat(name, width, angle, flip)
+    drop_shadow(canvas, c, centre, (0, 18), 16, 0.28)
+    paste_centered(canvas, c, centre)
+
+
+def zzz(canvas, start, size, angle=-18):
+    """Three z's rising up and to the right, each bigger and paler."""
+    x, y = start
+    for k in range(3):
+        s = int(size * (1 + 0.35 * k))
+        f = fredoka(s)
+        layer = Image.new("RGBA", (s * 2, s * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).text((s, s), "z", font=f, fill=LILAC + (int(255 * (1 - 0.18 * k)),),
+                                   anchor="mm", stroke_width=max(3, s // 12), stroke_fill=(255, 255, 255, 230))
+        paste_centered(canvas, layer.rotate(angle, resample=Image.BICUBIC), (x, y))
+        x += s * 0.75
+        y -= s * 0.8
+
+
+# ---------- Motion ----------
+
+def trail(canvas, points, colours, width, spacing, fade_to_start=True):
+    """Parallel colour trails along a quadratic curve, fading towards its start."""
+    (x0, y0), (cx, cy), (x1, y1) = points
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    colours = [YELLOW, ORANGE, GREEN, CYAN]
+    dx, dy = x1 - x0, y1 - y0
+    n = math.hypot(dx, dy)
+    nx, ny = -dy / n, dx / n
     for i, c in enumerate(colours):
-        off = i * 120
-        (x0, y0), (x1, y1) = (start[0], start[1] + off), (end[0], end[1] + off)
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - bend
-        steps = 260
-        width = 52
+        off = (i - (len(colours) - 1) / 2) * spacing
+        steps = 220
         for s in range(steps + 1):
             u = s / steps
-            px = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u ** 2 * x1
-            py = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u ** 2 * y1
-            fade = u if direction > 0 else 1 - u
-            alpha = int(255 * fade ** 1.6)
-            d.ellipse((px - width / 2, py - width / 2, px + width / 2, py + width / 2),
-                      fill=rgb(c) + (alpha,))
-    canvas.alpha_composite(layer.filter(ImageFilter.GaussianBlur(1.5)))
+            px = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u ** 2 * x1 + nx * off
+            py = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u ** 2 * y1 + ny * off
+            a = int(235 * (u if fade_to_start else 1 - u) ** 1.7)
+            r = width / 2
+            d.ellipse((px - r, py - r, px + r, py + r), fill=rgb(c) + (a,))
+    canvas.alpha_composite(layer.filter(ImageFilter.GaussianBlur(1.2)))
 
 
-def card(canvas, centre, size, angle, text, fill, ink="#ffffff", outline=None):
-    """An in-game card: a rounded square with two darker cards stacked under it."""
+def swipe_card(text, size, fill, ink="#ffffff", outline=None):
     s = size * SS
-    pad = int(s * 0.25)
+    pad = int(s * 0.2)
     layer = Image.new("RGBA", (s + pad * 2, s + pad * 2), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     r = int(s * 0.17)
-    for k, shade in ((2, (40, 34, 96)), (1, (52, 44, 120))):
-        inset = int(s * 0.04 * k)
-        drop = int(s * 0.045 * k)
-        d.rounded_rectangle((pad + inset, pad + drop, pad + s - inset, pad + s + drop - inset // 2),
-                            r, fill=shade + (255,))
+    for k, shade in ((2, (40, 34, 96)), (1, (58, 48, 128))):
+        inset, drop = int(s * 0.04 * k), int(s * 0.045 * k)
+        d.rounded_rectangle((pad + inset, pad + drop, pad + s - inset, pad + s + drop - inset // 2), r, fill=shade + (255,))
     d.rounded_rectangle((pad, pad, pad + s, pad + s), r, fill=rgb(fill) + (255,))
+    longest = max(text.split("\n"), key=len)
+    fs = int(s * min(0.30, 1.45 / max(len(longest), 1)))
+    stroke = int(fs * 0.08) if outline else 0
+    d.multiline_text((pad + s / 2, pad + s / 2), text, font=fredoka(fs), fill=rgb(ink) + (255,), anchor="mm",
+                     align="center", spacing=int(fs * 0.05), stroke_width=stroke,
+                     stroke_fill=rgb(outline) + (255,) if outline else None)
+    return layer.resize((layer.width // SS, layer.height // SS), Image.LANCZOS)
 
-    lines = text.split("\n")
-    longest = max(lines, key=len)
-    fsize = int(s * min(0.30, 1.45 / max(len(longest), 1)))
-    f = font(fsize, 700)
-    stroke = int(fsize * 0.07) if outline else 0
-    d.multiline_text((pad + s / 2, pad + s / 2), text, font=f, fill=rgb(ink) + (255,),
-                     anchor="mm", align="center", spacing=int(fsize * 0.05),
-                     stroke_width=stroke, stroke_fill=rgb(outline) + (255,) if outline else None)
 
-    layer = layer.resize((layer.width // SS, layer.height // SS), Image.LANCZOS)
-    layer = layer.rotate(angle, resample=Image.BICUBIC, expand=True)
+def word_tile(letter, size, fill):
+    s = size * SS
+    layer = Image.new("RGBA", (int(s * 1.2), int(s * 1.25)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    r = int(s * 0.16)
+    ox = int(s * 0.1)
+    d.rounded_rectangle((ox, int(s * 0.09), ox + s, s + int(s * 0.09)), r, fill=tuple(int(v * 0.72) for v in rgb(fill)) + (255,))
+    d.rounded_rectangle((ox, 0, ox + s, s), r, fill=rgb(fill) + (255,))
+    d.text((ox + s / 2, s / 2), letter, font=fredoka(int(s * 0.62)), fill=(255, 255, 255, 255), anchor="mm")
+    return layer.resize((layer.width // SS, layer.height // SS), Image.LANCZOS)
 
-    # Drop shadow.
-    shadow = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-    shadow.putalpha(layer.getchannel("A").point(lambda a: a * 0.55))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(size * 0.07))
-    x = int(centre[0] - layer.width / 2)
-    y = int(centre[1] - layer.height / 2)
-    canvas.alpha_composite(shadow, (x, y + int(size * 0.09)))
-    canvas.alpha_composite(layer, (x, y))
+
+def flying(canvas, layer, centre, angle, direction, ghosts=3, step=0.3):
+    """A flying object with fading after-images behind it (direction: unit
+    vector it travels along), and a soft shadow."""
+    obj = layer.rotate(angle, resample=Image.BICUBIC, expand=True)
+    dx, dy = direction
+    dist = max(obj.width, obj.height) * step
+    blurred = obj.filter(ImageFilter.GaussianBlur(max(obj.width, obj.height) * 0.035))
+    for g in range(ghosts, 0, -1):
+        ghost = blurred.copy()
+        ghost.putalpha(ghost.getchannel("A").point(lambda a, g=g: a * 0.32 / (g + 0.6)))
+        paste_centered(canvas, ghost, (centre[0] - dx * dist * g, centre[1] - dy * dist * g))
+    drop_shadow(canvas, obj, centre, (0, int(obj.height * 0.07)), obj.height * 0.06, 0.4)
+    paste_centered(canvas, obj, centre)
+
+
+def speed_lines(canvas, start, direction, count, length, gap, colour, width=10):
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    dx, dy = direction
+    nx, ny = -dy, dx
+    for i in range(count):
+        off = (i - (count - 1) / 2) * gap
+        ln = length * (0.6 + 0.4 * ((i * 7) % 3) / 2)
+        sx, sy = start[0] + nx * off, start[1] + ny * off
+        d.line((sx, sy, sx - dx * ln, sy - dy * ln), fill=colour + (170,), width=width)
+        for p in ((sx, sy), (sx - dx * ln, sy - dy * ln)):
+            d.ellipse((p[0] - width / 2, p[1] - width / 2, p[0] + width / 2, p[1] + width / 2), fill=colour + (170,))
+    canvas.alpha_composite(layer)
 
 
 def sparkle(canvas, centre, radius, colour, opacity=1.0):
-    """A four-point sparkle with curved sides, like the ones in the app icon."""
     R = radius * SS
     layer = Image.new("RGBA", (R * 2 + 4, R * 2 + 4), (0, 0, 0, 0))
     pts = []
     for i in range(240):
         t = 2 * math.pi * i / 240
         c, s = math.cos(t), math.sin(t)
-        pts.append((R + 2 + R * math.copysign(abs(c) ** 3.2, c),
-                    R + 2 + R * math.copysign(abs(s) ** 3.2, s)))
+        pts.append((R + 2 + R * math.copysign(abs(c) ** 3.2, c), R + 2 + R * math.copysign(abs(s) ** 3.2, s)))
     ImageDraw.Draw(layer).polygon(pts, fill=rgb(colour) + (int(255 * opacity),))
     layer = layer.resize((layer.width // SS, layer.height // SS), Image.LANCZOS)
-    glow = layer.filter(ImageFilter.GaussianBlur(radius * 0.35))
-    pos = (int(centre[0] - layer.width / 2), int(centre[1] - layer.height / 2))
-    canvas.alpha_composite(glow, pos)
-    canvas.alpha_composite(layer, pos)
+    paste_centered(canvas, layer.filter(ImageFilter.GaussianBlur(radius * 0.3)), centre)
+    paste_centered(canvas, layer, centre)
 
 
-def outline_shape(canvas, kind, centre, radius, colour, opacity, angle=0):
-    """Faint outlined circle / square / triangle, the game's edge shapes."""
-    R = radius * SS
-    size = R * 2 + 40 * SS
-    layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    c = size / 2
-    col = rgb(colour) + (int(255 * opacity),)
-    w = 13 * SS
-    if kind == "circle":
-        d.ellipse((c - R, c - R, c + R, c + R), outline=col, width=w)
-    elif kind == "square":
-        d.rounded_rectangle((c - R * 0.85, c - R * 0.85, c + R * 0.85, c + R * 0.85),
-                            R * 0.18, outline=col, width=w)
-    elif kind == "triangle":
-        pts = [(c + R * math.cos(math.radians(a)), c + R * math.sin(math.radians(a)))
-               for a in (-90, 30, 150)]
-        d.line(pts + [pts[0], pts[1]], fill=col, width=w, joint="curve")
-    layer = layer.resize((size // SS, size // SS), Image.LANCZOS).rotate(angle, resample=Image.BICUBIC)
-    canvas.alpha_composite(layer, (int(centre[0] - layer.width / 2), int(centre[1] - layer.height / 2)))
-
-
-def mark(size):
-    """The Axon Arcade mark (assets/img/axon-mark.svg), drawn at [size] px."""
+def yarn(size):
     s = size * SS
-    k = s / 64
-    # Gradient tile.
-    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32)
-    t = np.clip((xx + yy) / (2 * s), 0, 1)[..., None]
-    grad = np.array(MARK_FROM, np.float32) + (np.array(MARK_TO, np.float32) - np.array(MARK_FROM, np.float32)) * t
-    tile = Image.fromarray(grad.astype(np.uint8)).convert("RGBA")
-    mask = Image.new("L", (s, s), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, s - 1, s - 1), 16 * k, fill=255)
-    tile.putalpha(mask)
-    d = ImageDraw.Draw(tile)
-    white = (255, 255, 255, 255)
-    centre = (32 * k, 34 * k)
-    for end in ((17, 19), (47, 19), (32, 50)):
-        d.line([centre, (end[0] * k, end[1] * k)], fill=white, width=int(5 * k))
-    for cx, cy in ((17, 19), (47, 19), (32, 51)):
-        d.ellipse(((cx - 5.5) * k, (cy - 5.5) * k, (cx + 5.5) * k, (cy + 5.5) * k), fill=white)
-    d.ellipse(((32 - 10.5) * k, (34 - 10.5) * k, (32 + 10.5) * k, (34 + 10.5) * k), fill=white)
-    d.ellipse(((32 - 7.5) * k, (34 - 7.5) * k, (32 + 7.5) * k, (34 + 7.5) * k), fill=rgb(YELLOW) + (255,))
-    return tile.resize((size, size), Image.LANCZOS)
-
-
-def shadowed_text(canvas, xy, text, f, fill, blur, offset, opacity):
-    shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).text((xy[0], xy[1] + offset), text, font=f, fill=(10, 6, 40, int(255 * opacity)), anchor="mm")
-    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(blur)))
-    ImageDraw.Draw(canvas).text(xy, text, font=f, fill=fill, anchor="mm")
+    layer = Image.new("RGBA", (s + 8, s + 8), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    c = (s + 8) / 2
+    base, line = (172, 150, 232), (120, 96, 200)
+    d.ellipse((4, 4, s + 4, s + 4), fill=base + (255,), outline=(92, 60, 40, 255), width=int(s * 0.04))
+    for k, (a0, a1) in enumerate(((200, 340), (150, 290), (20, 160), (230, 20))):
+        r = s * (0.36 - 0.05 * k)
+        off = (k - 1.5) * s * 0.08
+        d.arc((c - r + off, c - r - off, c + r + off, c + r - off), a0, a1, fill=line + (255,), width=int(s * 0.035))
+    return layer.resize((layer.width // SS, layer.height // SS), Image.LANCZOS)
 
 
 def main():
-    img = background()
+    global a_src
+    a_src, _ = None, None
+    a_src = np.asarray(Image.open(ROOM).convert("RGB")).astype(np.float32)
+    a, bg = room()
+    logo_box = place_logo(a, bg, 0.70, (1232, 905))
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
-    # Faint edge shapes in the background.
-    outline_shape(img, "circle", (1260, 330), 70, BLUE, 0.35)
-    outline_shape(img, "square", (2950, 2010), 64, PINK, 0.35, angle=12)
-    outline_shape(img, "triangle", (1180, 1990), 72, CYAN, 0.35, angle=-8)
-    outline_shape(img, "circle", (2860, 300), 46, YELLOW, 0.30)
-    outline_shape(img, "square", (180, 1220), 50, PURPLE, 0.35, angle=-15)
-    outline_shape(img, "triangle", (3930, 1180), 56, ORANGE, 0.35, angle=10)
+    # Phones: Swipe Mania and Wordzi tilted behind, Cat Nap in front.
+    left = phone(SCREENS["swipe"], 470, 11)
+    right = phone(SCREENS["wordzi"], 470, -11)
+    front = phone(SCREENS["catnap"], 560, -2)
+    pos_l, pos_r, pos_f = (2045, 1190), (3035, 1190), (2540, 1150)
 
-    # Left: cards flung towards the middle, trails behind them.
-    streaks(img, (-120, 1090), (560, 990), 110, +1)
-    card(img, (520, 760), 560, 13, "NOT\nRED", PURPLE)
-    card(img, (790, 1560), 600, -9, "LEFT", CARD)
+    drop_shadow(img, left, pos_l, (0, 30), 30, 0.45)
+    paste_centered(img, left, pos_l)
+    drop_shadow(img, right, pos_r, (0, 30), 30, 0.45)
+    paste_centered(img, right, pos_r)
 
-    # Right: the mirror image.
-    streaks(img, (3540, 990), (4220, 1090), 110, -1)
-    card(img, (3560, 780), 600, -11, "PINK", BLUE, ink=YELLOW, outline="#111111")
-    card(img, (3310, 1580), 560, 8, "GREEN", GREEN)
+    # Swipe Mania: cards flung up off its phone, trailing colour.
+    trail(img, ((1990, 860), (1930, 660), (1830, 560)), [SM["yellow"], SM["orange"], SM["green"], SM["cyan"]], 26, 40)
+    trail(img, ((2160, 820), (2220, 560), (2310, 430)), [SM["pink"], SM["purple"], SM["blue"]], 24, 36)
 
-    # Sparkles.
-    for centre, r, c, o in [((1330, 560), 70, YELLOW, 1), ((2790, 520), 52, "#ffffff", 1),
-                            ((1420, 1760), 40, "#ffffff", 0.9), ((2700, 1800), 64, YELLOW, 1),
-                            ((170, 1930), 40, "#ffffff", 0.8), ((3960, 330), 48, "#ffffff", 0.9),
-                            ((1730, 400), 26, "#ffffff", 0.8), ((3760, 2050), 42, YELLOW, 0.9),
-                            ((1040, 330), 30, "#ffffff", 0.7), ((3100, 1240), 30, "#ffffff", 0.7)]:
+    flying(img, swipe_card("NOT\nRED", 250, SM["purple"]), (1790, 520), 16, (-0.5, -0.86))
+    flying(img, swipe_card("PINK", 210, SM["blue"], ink=SM["yellow"], outline="#111111"), (2330, 390), -14, (0.4, -0.92))
+
+    for letter, fill, centre, angle, size in (("W", WZ["green"], (3330, 560), -16, 200),
+                                              ("O", WZ["yellow"], (3530, 820), 12, 170),
+                                              ("R", WZ["grey"], (2840, 420), 10, 150),
+                                              ("D", WZ["green"], (3690, 470), -24, 140)):
+        d = (centre[0] - 3035, centre[1] - 1100)
+        n = math.hypot(*d)
+        flying(img, word_tile(letter, size, fill), centre, angle, (d[0] / n, d[1] / n))
+
+    drop_shadow(img, front, pos_f, (0, 40), 38, 0.5)
+    paste_centered(img, front, pos_f)
+
+    # Cats: one stretched out on the front phone, others napping around.
+    put_cat(img, "gray_tabby-stretch", 560, (2560, 1690), angle=0)
+    put_cat(img, "white-loaf", 380, (3330, 1640), flip=True)
+    put_cat(img, "siamese-curl", 420, (1720, 1650))
+
+    # Under the logo: the orange tabby chasing a rolling ball of yarn.
+    put_cat(img, "orange_tabby-curl", 460, (1010, 1460))
+    put_cat(img, "black-loaf", 330, (1440, 1440), flip=True)
+    zzz(img, (1150, 1290), 44)
+    ball = yarn(150).rotate(-35, resample=Image.BICUBIC, expand=True)
+    speed_lines(img, (1270, 1650), (1, 0), 3, 210, 38, (176, 150, 232), width=12)
+    drop_shadow(img, ball, (1345, 1640), (0, 14), 10, 0.3)
+    paste_centered(img, ball, (1345, 1640))
+
+    for centre, r, c, o in [((1680, 760), 46, "#ffd60a", 1), ((2250, 640), 34, "#ffffff", 1),
+                            ((2930, 700), 40, "#ffd60a", 1), 
+                            ((850, 1240), 36, "#ffd60a", 0.9),
+                            ((2700, 560), 26, "#ffffff", 0.85), ((3600, 1100), 34, "#ffd60a", 0.9),
+                            ((1560, 470), 30, "#ffffff", 0.8), ((3900, 700), 40, "#ffffff", 0.8),
+                            ((620, 820), 34, "#ffffff", 0.8)]:
         sparkle(img, centre, r, c, o)
 
-    # Centre: mark, wordmark, rainbow rule, tagline.
-    m = mark(430)
-    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    gd.rounded_rectangle((W / 2 - 215, 650 + 30, W / 2 + 215, 650 + 460), 110, fill=(10, 6, 40, 150))
-    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
-    img.alpha_composite(m, (int(W / 2 - m.width / 2), 650))
-
-    word = font(270, 700)
-    shadowed_text(img, (W / 2, 1290), "Axon Arcade", word, (255, 255, 255, 255), blur=22, offset=16, opacity=0.55)
-    left, _, right, _ = ImageDraw.Draw(img).textbbox((W / 2, 1290), "Axon Arcade", font=word, anchor="mm")
-    print(f"wordmark spans x {left:.0f}..{right:.0f}")
-
-    rule_w, rule_h, rule_y = 420, 24, 1490
-    seg = rule_w / 4
-    rule = Image.new("RGBA", (rule_w * SS, rule_h * SS), (0, 0, 0, 0))
-    rd = ImageDraw.Draw(rule)
-    for i, c in enumerate([YELLOW, ORANGE, GREEN, CYAN]):
-        rd.rectangle((i * seg * SS, 0, (i + 1) * seg * SS, rule_h * SS), fill=rgb(c) + (255,))
-    rmask = Image.new("L", rule.size, 0)
-    ImageDraw.Draw(rmask).rounded_rectangle((0, 0, rule.width - 1, rule.height - 1), rule_h * SS // 2, fill=255)
-    rule.putalpha(rmask)
-    rule = rule.resize((rule_w, rule_h), Image.LANCZOS)
-    img.alpha_composite(rule, (int(W / 2 - rule_w / 2), rule_y))
-
-    tag = font(112, 500)
-    shadowed_text(img, (W / 2, 1640), "Short, fast games for your phone", tag, rgb(YELLOW) + (255,),
-                  blur=14, offset=8, opacity=0.5)
-
+    print("logo box", logo_box, "safe", SAFE)
     OUT.mkdir(exist_ok=True)
     final = img.convert("RGB")
     final.save(OUT / "play-developer-header.png", optimize=True)
     final.save(OUT / "play-developer-header.jpg", quality=90, optimize=True, progressive=True)
-    print("wrote", OUT / "play-developer-header.png")
+    print("wrote", OUT / "play-developer-header.png", "and .jpg")
 
 
 if __name__ == "__main__":
