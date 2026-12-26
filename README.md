@@ -11,10 +11,13 @@ Live at **https://axonarcade.com**. The repo is named `AxonArcade.github.io`, so
 | `index.html` | Studio home page with the games list (Cat Nap first) |
 | `swipe-mania/index.html` | Swipe Mania: how to play, the 9 levels, screenshots, features |
 | `swipe-mania/privacy.html` | Swipe Mania privacy policy (use this URL in the Play Console) |
+| `swipe-mania/terms.html` | Swipe Mania terms of service (the Terms of Service URL in the store listings) |
 | `wordzi/index.html` | Wordzi: how to play, the two modes, screenshots, features |
 | `wordzi/privacy.html` | Wordzi privacy policy (use this URL in the Play Console) |
+| `wordzi/terms.html` | Wordzi terms of service (the Terms of Service URL in the store listings) |
 | `cat-nap/index.html` | Cat Nap: how to play, screenshots, features |
 | `cat-nap/privacy.html` | Cat Nap privacy policy (use this URL in the Play Console) |
+| `cat-nap/terms.html` | Cat Nap terms of service (the Terms of Service URL in the store listings) |
 | `404.html` | Shown by GitHub Pages for any missing path |
 | `assets/css/site.css` | All styles, shared by every page |
 | `assets/fonts/` | Fredoka, self-hosted (SIL Open Font License, see `OFL-Fredoka.txt`) |
