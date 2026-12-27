@@ -10,7 +10,8 @@ if (!code) {
   $("broken").hidden = false;
   $("browser").textContent = "About the game";
 } else {
-  const browser = `https://api.axonarcade.com/c/${code}?web`;
+  // Not /c/CODE, which the app would take.
+  const browser = `https://api.axonarcade.com/${app.scheme}/c/${code}?web`;
   $("browser").href = browser;
   if (/android/i.test(navigator.userAgent)) {
     const store = encodeURIComponent(`https://play.google.com/store/apps/details?id=${app.package}`);
