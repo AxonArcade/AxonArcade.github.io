@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A friend picked a word for you — Wordzi</title>
+  <meta name="description" content="Can you guess it in six tries?">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d0f1a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axon Arcade">
+  <meta property="og:title" content="A friend picked a word for you">
+  <meta property="og:description" content="Can you guess it in six tries?">
+  <meta property="og:image" content="https://axonarcade.com/assets/img/wordzi/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" href="../../assets/img/axon-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <!-- The app opens these links by itself where it can; this page is for everyone else. -->
+  <script defer src="../../assets/js/friend-link.js"
+    data-package="com.brainac.games.wordgame" data-scheme="wordzi"></script>
+</head>
+<body class="theme-wordzi">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../" aria-label="Axon Arcade home">
+        <img src="../../assets/img/axon-mark.svg" alt="" width="40" height="40">
+        <span>Axon Arcade</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap lost">
+    <h1>A friend picked a word for you</h1>
+    <p class="lead" id="android" hidden>Play it in Wordzi. If you don't have the game yet, get it from Google Play and then tap your friend's link again.</p>
+    <p class="lead" id="broken" hidden>This link isn't complete. Ask your friend to send it again.</p>
+    <div class="actions">
+      <a class="btn btn-primary" id="open" href="../" hidden>Open Wordzi</a>
+      <a class="btn btn-ghost" id="browser" href="../">Play in the browser</a>
+    </div>
+  </main>
+</body>
+</html>

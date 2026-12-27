@@ -186,6 +186,11 @@ p {
 
 /* ---------- Buttons ---------- */
 
+/* .btn and others set display, which would show hidden things. */
+[hidden] {
+  display: none !important;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

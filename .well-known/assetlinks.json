@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.brainac.games.wordgame",
+      "sha256_cert_fingerprints": [
+        "E8:7A:76:07:C7:DE:5D:50:EE:FB:78:5A:88:8D:FC:7A:4D:12:88:40:61:75:03:C1:2A:3C:DA:A2:19:4D:A1:EB"
+      ]
+    }
+  }
+]

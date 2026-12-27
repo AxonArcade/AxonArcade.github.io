@@ -13,6 +13,7 @@ Live at **https://axonarcade.com**. The repo is named `AxonArcade.github.io`, so
 | `swipe-mania/privacy.html` | Swipe Mania privacy policy (use this URL in the Play Console) |
 | `swipe-mania/terms.html` | Swipe Mania terms of service (the Terms of Service URL in the store listings) |
 | `wordzi/index.html` | Wordzi: how to play, the two modes, screenshots, features |
+| `wordzi/c/` | The page behind the links to a word picked for a friend, `/wordzi/c/?CODE`: goes on to the app, Google Play or the game in the browser |
 | `wordzi/privacy.html` | Wordzi privacy policy (use this URL in the Play Console) |
 | `wordzi/terms.html` | Wordzi terms of service (the Terms of Service URL in the store listings) |
 | `cat-nap/index.html` | Cat Nap: how to play, screenshots, features |
@@ -41,6 +42,8 @@ python3 -m http.server 8000
 3. The site appears at https://axonarcade.com after a minute or so.
 
 `.nojekyll` tells Pages to serve the files as they are, without running Jekyll.
+
+`.well-known/assetlinks.json` lets Android open those links in the app at once. It has the SHA-256 fingerprint of the app signing key (Play Console, not the upload key). For another game's links, add its app to that file and copy `wordzi/c/` with its own `data-package` and `data-scheme`.
 
 `app-ads.txt` authorises Google AdMob to sell ads in our apps, one line per AdMob account (Swipe Mania and Wordzi use different ones; add a line whenever a game uses another account). AdMob reads it from https://axonarcade.com/app-ads.txt, the root of the website set in each app's Play Store listing, so it must stay at the site root. `CNAME` holds the custom domain; keep it, or GitHub drops the domain on the next deploy.
 
