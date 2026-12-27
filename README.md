@@ -21,6 +21,7 @@ Live at **https://axonarcade.com**. The repo is named `AxonArcade.github.io`, so
 | `tubular-mayhem/index.html` | Tubular Mayhem: how to play, screenshots, features, questions (says "Coming soon" until the game is on Google Play) |
 | `tubular-mayhem/privacy.html` | Tubular Mayhem privacy policy (use this URL in the Play Console; the game's settings link to it too, so keep the address) |
 | `tubular-mayhem/terms.html` | Tubular Mayhem terms of service (the Terms of Service URL in the store listings) |
+| `tubular-mayhem/play/` | Tubular Mayhem in the browser: the files of the game project's Web export (`build/web/`), copied here as they are. Replace all of them together when the game changes |
 | `404.html` | Shown by GitHub Pages for any missing path |
 | `assets/css/site.css` | All styles, shared by every page |
 | `assets/fonts/` | Fredoka, self-hosted (SIL Open Font License, see `OFL-Fredoka.txt`) |
