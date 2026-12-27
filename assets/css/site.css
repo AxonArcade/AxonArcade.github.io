@@ -1385,3 +1385,140 @@ body {
   box-shadow: inset 0 0 0 2px #a68de0;
   color: #5a3f96;
 }
+
+/* ---------- Tubular Mayhem ---------- */
+
+/* Tubular Mayhem's race colours: navy ink, the logo's yellow and sky blue,
+   and the lime of its ring. */
+.theme-tubular {
+  --muted: #c2cdee;
+  --accent: #8fd0ff;
+  --yellow: #ffcc00;
+  --grad: linear-gradient(90deg, #ffe14a 0%, #ff9a00 100%);
+  --rainbow: linear-gradient(90deg, #b8f20c 0 25%, #29dcff 25% 50%, #ffcc00 50% 75%, #ff4d2e 75% 100%);
+  background:
+    radial-gradient(1200px 700px at 15% -10%, rgba(41, 122, 255, 0.4), transparent 60%),
+    radial-gradient(900px 600px at 100% 30%, rgba(107, 60, 255, 0.32), transparent 60%),
+    radial-gradient(1000px 700px at 50% 110%, rgba(41, 220, 255, 0.16), transparent 60%),
+    #101c42;
+  background-attachment: fixed;
+}
+
+/* Dark lettering: white is hard to read on the yellow. */
+.theme-tubular .btn-primary,
+.game-card.tubular .btn-primary {
+  background: linear-gradient(180deg, #ffe14a 0%, #ffb800 100%);
+  color: #101c42;
+  box-shadow: 0 6px 0 #b86f00, 0 18px 30px -12px rgba(255, 184, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.theme-tubular .steps li::before {
+  color: #101c42;
+}
+
+.theme-tubular .prose a,
+.theme-tubular .faq a {
+  color: #8fd0ff;
+}
+
+.theme-tubular .feature .icon {
+  background: rgba(41, 220, 255, 0.14);
+}
+
+.theme-tubular .cta {
+  background:
+    radial-gradient(500px 300px at 50% 0%, rgba(41, 220, 255, 0.25), transparent 70%),
+    linear-gradient(160deg, rgba(41, 80, 200, 0.55), rgba(70, 40, 160, 0.5));
+}
+
+.theme-tubular .game-hero .logo {
+  width: min(460px, 100%);
+  margin-left: 0;
+}
+
+/* A store that does not have the game yet: looks like its button, but is not a link. */
+.btn-soon {
+  border: 2px dashed var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn-soon:hover {
+  transform: none;
+}
+
+/* Phone held sideways, for games played in landscape. */
+.phone.wide {
+  border-radius: 26px;
+  padding: 8px;
+}
+
+.phone.wide img {
+  border-radius: 19px;
+  aspect-ratio: 16 / 9;
+}
+
+.phones.wide {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.game-hero .phones.wide .phone,
+.game-card .phones.wide .phone {
+  width: min(460px, 92%);
+}
+
+.phones.wide .phone:first-child {
+  transform: translateX(-4%) rotate(-3deg);
+}
+
+.phones.wide .phone:nth-child(2) {
+  margin-top: -5%;
+  transform: translateX(4%) rotate(2deg);
+}
+
+.shots.wide {
+  grid-auto-columns: min(460px, 82vw);
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 1.75rem 2.5rem;
+  margin: 0;
+}
+
+.faq dt {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.faq dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Home page: Tubular Mayhem's card. */
+.game-card.tubular {
+  background:
+    radial-gradient(600px 400px at 100% 0%, rgba(41, 220, 255, 0.25), transparent 70%),
+    linear-gradient(160deg, rgba(31, 62, 150, 0.85), rgba(58, 30, 130, 0.75));
+}
+
+.game-card.tubular .tagline {
+  color: #ffcc00;
+}
+
+.game-card.tubular .logo {
+  width: min(320px, 80%);
+}
+
+@media (max-width: 560px) {
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+}

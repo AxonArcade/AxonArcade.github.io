@@ -18,6 +18,9 @@ Live at **https://axonarcade.com**. The repo is named `AxonArcade.github.io`, so
 | `cat-nap/index.html` | Cat Nap: how to play, screenshots, features |
 | `cat-nap/privacy.html` | Cat Nap privacy policy (use this URL in the Play Console) |
 | `cat-nap/terms.html` | Cat Nap terms of service (the Terms of Service URL in the store listings) |
+| `tubular-mayhem/index.html` | Tubular Mayhem: how to play, screenshots, features, questions (says "Coming soon" until the game is on Google Play) |
+| `tubular-mayhem/privacy.html` | Tubular Mayhem privacy policy (use this URL in the Play Console; the game's settings link to it too, so keep the address) |
+| `tubular-mayhem/terms.html` | Tubular Mayhem terms of service (the Terms of Service URL in the store listings) |
 | `404.html` | Shown by GitHub Pages for any missing path |
 | `assets/css/site.css` | All styles, shared by every page |
 | `assets/fonts/` | Fredoka, self-hosted (SIL Open Font License, see `OFL-Fredoka.txt`) |
@@ -69,9 +72,9 @@ Links between pages are relative, so they work at any address. Three things use 
 ## Adding a game
 
 1. Copy `swipe-mania/` to a new folder and rewrite the content.
-2. Put its images in `assets/img/<game>/`. Screenshots are 540×960 WebP; 1080×1920 game captures can be converted with Pillow or `cwebp -resize 540 960`.
+2. Put its images in `assets/img/<game>/`. Screenshots are 540×960 WebP; 1080×1920 game captures can be converted with Pillow or `cwebp -resize 540 960`. For a landscape game use 960×540, with `phone wide`, `phones wide` and `shots wide` as in `tubular-mayhem/`.
 3. Add a `game-card` for it in the Games section of `index.html`, and remove the "More games on the way" box if it no longer fits.
-4. Add it to the footer links.
+4. Add it to the header and footer links of `index.html`, `sitemap.xml` and `llms.txt`.
 
 ## Google Play developer page
 
