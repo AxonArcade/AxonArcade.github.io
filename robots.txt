@@ -7,5 +7,6 @@ Disallow: /store/
 Disallow: /meow-sweeper-web/
 Disallow: /swipe-mania-web/
 Disallow: /tubular-mayhem/play/
+Disallow: /cat-nap/play/
 
 Sitemap: https://axonarcade.com/sitemap.xml
