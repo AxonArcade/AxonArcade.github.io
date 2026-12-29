@@ -1527,3 +1527,11 @@ body {
     row-gap: 0.35rem;
   }
 }
+
+/* The contact email, shown as a picture so address-harvesting bots can't read it. */
+img.email {
+  display: inline-block;
+  height: 1.44em;
+  width: auto;
+  vertical-align: -0.37em;
+}
