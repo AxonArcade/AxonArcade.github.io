@@ -60,7 +60,7 @@ Wordzi is a charming daily word puzzle that is simple to start and hard to put d
 Tubular Mayhem: Car Racing is a 3D arcade racing game set inside giant tubes. Get it on [Google Play](https://play.google.com/store/apps/details?id=com.axonarcade.tubularmayhem) or the [App Store](https://apps.apple.com/us/app/tubular-mayhem-car-racing/id6852619764) (iPhone and iPad), or [play it in the browser](https://axonarcade.com/tubular-mayhem/play/).
 
 - The road goes all the way round: drive on the floor, the walls and the ceiling, and flip to the opposite side from green ramps.
-- Ram or slam rivals into takedowns, and use shields, magnets, shockwaves and homing missiles.
+- Ram or slam rivals into takedowns, and use shields, magnets, nitro refills, homing missiles, TNT, flips, ghosts and jammers.
 - Online races for up to eight players: join a race straight away, or share a private or public room's four-letter code. Bots can fill empty places, and garage upgrades do not count online.
 - Offline: a career of 24 events, a daily challenge, and seven ways to race (single race, grand prix, time trial, elimination, takedown, endless, boss race).
 - Six tracks, five cars, 16 trophies, and paints, wheels, decals, trails and horns to earn.
