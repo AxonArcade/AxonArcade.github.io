@@ -20,7 +20,7 @@ Live at **https://axonarcade.com**. The repo is named `AxonArcade.github.io`, so
 | `cat-nap/privacy.html` | Cat Nap privacy policy (use this URL in the Play Console) |
 | `cat-nap/terms.html` | Cat Nap terms of service (the Terms of Service URL in the store listings) |
 | `cat-nap/play/` | Cat Nap in the browser: the files of the game project's Web export, copied here as they are. Replace all of them together when the game changes |
-| `tubular-mayhem/index.html` | Tubular Mayhem: how to play, screenshots, features, questions, with Google Play, App Store and browser buttons |
+| `tubular-mayhem/index.html` | Tubular Mayhem: how to play, screenshots, features, questions, with Google Play, App Store, Microsoft Store and browser buttons |
 | `tubular-mayhem/privacy.html` | Tubular Mayhem privacy policy (use this URL in the Play Console; the game's settings link to it too, so keep the address) |
 | `tubular-mayhem/terms.html` | Tubular Mayhem terms of service (the Terms of Service URL in the store listings) |
 | `tubular-mayhem/play/` | Tubular Mayhem in the browser: the files of the game project's Web export (`build/web/`), copied here as they are. Replace all of them together when the game changes |

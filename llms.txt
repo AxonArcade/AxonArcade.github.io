@@ -1,6 +1,6 @@
 # Axon Arcade
 
-> Axon Arcade is an independent studio making short, fast, genuinely fun games that keep your brain on its toes. Every game is easy to learn in seconds, satisfying to play in minutes, and built to make you want "just one more". The lineup: Cat Nap, a cozy cat logic puzzle (iPhone, Android, Windows and the browser); Swipe Mania, a fast rule-switching reflex game (Android); and Wordzi, a daily five-letter word puzzle in three languages (Android). Also: Tubular Mayhem, a 3D tube racing game (Android, iPhone, iPad and the browser).
+> Axon Arcade is an independent studio making short, fast, genuinely fun games that keep your brain on its toes. Every game is easy to learn in seconds, satisfying to play in minutes, and built to make you want "just one more". The lineup: Cat Nap, a cozy cat logic puzzle (iPhone, Android, Windows and the browser); Swipe Mania, a fast rule-switching reflex game (Android); and Wordzi, a daily five-letter word puzzle in three languages (Android). Also: Tubular Mayhem, a 3D tube racing game (Android, iPhone, iPad, Windows and the browser).
 
 All games open straight into play: no account, no sign-up, and they work offline. Progress, scores and settings stay on the player's own device. Each game is thoughtfully designed to be fair and welcoming, with features like hints that teach, relaxed timers, and colour-blind options.
 
@@ -57,7 +57,7 @@ Wordzi is a charming daily word puzzle that is simple to start and hard to put d
 
 ## Tubular Mayhem
 
-Tubular Mayhem: Car Racing is a 3D arcade racing game set inside giant tubes. Get it on [Google Play](https://play.google.com/store/apps/details?id=com.axonarcade.tubularmayhem) or the [App Store](https://apps.apple.com/us/app/tubular-mayhem-car-racing/id6852619764) (iPhone and iPad), or [play it in the browser](https://axonarcade.com/tubular-mayhem/play/).
+Tubular Mayhem: Car Racing is a 3D arcade racing game set inside giant tubes. Get it on [Google Play](https://play.google.com/store/apps/details?id=com.axonarcade.tubularmayhem), the [App Store](https://apps.apple.com/us/app/tubular-mayhem-car-racing/id6852619764) (iPhone and iPad) or the [Microsoft Store](https://apps.microsoft.com/detail/9NW27RQWGQ1F) (Windows 10 and 11), or [play it in the browser](https://axonarcade.com/tubular-mayhem/play/).
 
 - The road goes all the way round: drive on the floor, the walls and the ceiling, and flip to the opposite side from green ramps.
 - Ram or slam rivals into takedowns, and use shields, magnets, nitro refills, homing missiles, TNT, flips, ghosts and jammers.
@@ -65,7 +65,7 @@ Tubular Mayhem: Car Racing is a 3D arcade racing game set inside giant tubes. Ge
 - Offline: a career of 24 events, a daily challenge, and seven ways to race (single race, grand prix, time trial, elimination, takedown, endless, boss race).
 - Six tracks, five cars, 16 trophies, and paints, wheels, decals, trails and horns to earn.
 - Controls: touch, keyboard or gamepad, and tilt on Android.
-- No account and no in-app purchases. The Android game contains ads, never during a race; the iPhone, iPad and browser versions have none.
+- No account and no in-app purchases. The Android game contains ads, never during a race; the iPhone, iPad, Windows and browser versions have none.
 
 ## Optional
 
